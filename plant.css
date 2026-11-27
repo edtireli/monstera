@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light;
+  background: #f6f5f0;
+  color: #2d352d;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  box-sizing: border-box;
+  display: grid;
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  margin: 0;
+  padding: 1.5rem 1rem;
+  place-items: center;
+}
+
+.plant {
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.5rem, 2svh, 1.25rem);
+}
+
+.plant__art {
+  display: grid;
+  inline-size: min(85vw, 33rem);
+  block-size: min(66vh, 34rem);
+  block-size: min(66svh, 34rem);
+}
+
+.plant__image {
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  object-fit: contain;
+  object-position: center bottom;
+  opacity: 0;
+}
+
+.plant[data-state="fine"] .plant__image--healthy,
+.plant[data-state="water"] .plant__image--thirsty {
+  opacity: 1;
+}
+
+.plant:is([data-state="unavailable"], [data-state="uncalibrated"], [data-state="stale"]) .plant__image--healthy {
+  filter: brightness(0);
+  opacity: 0.16;
+}
+
+.plant__phrase {
+  min-block-size: 1.25em;
+  margin: 0;
+  font-size: clamp(1.125rem, 4vw, 1.375rem);
+  font-weight: 450;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f0">
+    <title>Monstera</title>
+    <link rel="stylesheet" href="./plant.css">
+    <script src="./config.js" defer></script>
+    <script src="./plant.js" defer></script>
+  </head>
+  <body>
+    <main class="plant" data-state="unavailable" aria-label="Monstera">
+      <div class="plant__art" aria-hidden="true">
+        <img class="plant__image plant__image--healthy" src="./healthy.png" alt="" fetchpriority="high">
+        <img class="plant__image plant__image--thirsty" src="./thirsty.png" alt="">
+      </div>
+      <p class="plant__phrase" aria-hidden="true"></p>
+      <p class="visually-hidden" role="status">The moisture reading is unavailable.</p>
+    </main>
+  </body>
+</html>
